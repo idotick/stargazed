@@ -3,10 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://bnwvoxf64pkcn" path="res://gameplay/player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cpwx340wcxowf" path="res://gameplay/camera.gd" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b0jyd2hecsi3e" path="res://gameplay/star.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cm0u4t8ao3uuj" path="res://gameplay/spell_weaver.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://c4r3pm17gjttu" path="res://gameplay/star_handler.gd" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=1247904285]
 
 [node name="World" type="Node2D" parent="." unique_id=1388298730]
+
+[node name="SpellWeaver" parent="World" unique_id=164675128 instance=ExtResource("5_lquwl")]
 
 [node name="Player" parent="World" unique_id=1124345741 instance=ExtResource("1_ig7tw")]
 
@@ -20,8 +25,39 @@ script = ExtResource("2_0xm2m")
 position = Vector2(-170, -2)
 texture = ExtResource("3_h2yge")
 
+[node name="Star" parent="World" unique_id=1953396322 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(50, 0)
+player = NodePath("../Player")
+
+[node name="Star2" parent="World" unique_id=516460988 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(0, -50)
+player = NodePath("../Player")
+
+[node name="Star3" parent="World" unique_id=1823694317 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(-50, 0)
+player = NodePath("../Player")
+
+[node name="Star4" parent="World" unique_id=2035092390 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(0, 50)
+player = NodePath("../Player")
+
 [node name="Handlers" type="Node2D" parent="." unique_id=531844331]
+
+[node name="StarHandler" type="Node2D" parent="Handlers" unique_id=1829525717]
+script = ExtResource("6_7mycd")
+
+[node name="SpellBuffer" type="Timer" parent="Handlers/StarHandler" unique_id=611373143]
+process_callback = 0
+wait_time = 2.0
+one_shot = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
 
 [node name="ScreenFX" type="CanvasLayer" parent="." unique_id=783333300]
+
+[connection signal="casted" from="World/Player" to="World/Camera" method="_on_player_casted"]
+[connection signal="cast_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_cast_spell"]
+[connection signal="cast_spell" from="Handlers/StarHandler" to="World/Player" method="_on_star_handler_cast_spell"]
+[connection signal="cast_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_cast_spell"]
+[connection signal="clear_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_clear_spell"]
+[connection signal="timeout" from="Handlers/StarHandler/SpellBuffer" to="Handlers/StarHandler" method="star_release"]

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b0jyd2hecsi3e"]
+
+[ext_resource type="Script" uid="uid://dmurl0lyxwreh" path="res://gameplay/star.gd" id="1_ts24s"]
+[ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_wqgga"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_710pl"]
+radius = 5.8309517
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ts24s"]
+radius = 35.0
+
+[node name="Star" type="RigidBody2D" unique_id=1953396322 groups=["Star"]]
+collision_layer = 2
+collision_mask = 2
+input_pickable = true
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_ts24s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164504622]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_wqgga")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1270252202]
+shape = SubResource("CircleShape2D_710pl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1808488276]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1195142940]
+shape = SubResource("CircleShape2D_ts24s")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=189232506]
+rect = Rect2(-35, -35, 70, 70)
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]

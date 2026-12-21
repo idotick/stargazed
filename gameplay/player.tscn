@@ -805,6 +805,10 @@ states/Walk/position = Vector2(587.3333, 99.950615)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_s0fd6"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_0qvvg"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jnkla"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_vuvcc"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_l1csw"), "Walk", "Attack", SubResource("AnimationNodeStateMachineTransition_he3mg")]
 graph_offset = Vector2(12, -47)
 
+[sub_resource type="Curve" id="Curve_710pl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="Player" type="CharacterBody2D" unique_id=1816332762]
 script = ExtResource("1_8pc20")
 
@@ -829,3 +833,17 @@ parameters/conditions/is_moving = true
 parameters/Attack/blend_position = Vector2(0, 0)
 parameters/Idle/blend_position = Vector2(-0.041666687, 0.17283952)
 parameters/Walk/blend_position = Vector2(-0.034909904, 0.6790123)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=995057920]
+emitting = false
+amount = 25
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.5
+emission_shape = 1
+emission_sphere_radius = 100.0
+gravity = Vector2(0, -1960)
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_710pl")
+
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

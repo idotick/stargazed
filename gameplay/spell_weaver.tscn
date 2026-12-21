@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cm0u4t8ao3uuj"]
+
+[ext_resource type="Script" uid="uid://r2vfp7nxpphp" path="res://gameplay/spellweaver.gd" id="1_yuk4a"]
+
+[node name="SpellWeaver" type="Node2D" unique_id=164675128]
+script = ExtResource("1_yuk4a")
