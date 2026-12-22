@@ -30,14 +30,15 @@ points = PackedVector2Array(80, -141, 64, -38, -36, -78, -15, 68, 65, 29, 75, 98
 
 [node name="Libra" type="Line2D" parent="." unique_id=1333564818]
 position = Vector2(0, 500)
-points = PackedVector2Array(-82, 124, -38, 43, -100, -1, 1, -119, 86, 0, 81, 59)
+points = PackedVector2Array(-181, -5, -31, -110, 113, -74, 68, 79, -60, 94, -62, 133)
 
 [node name="Scorpio" type="Line2D" parent="." unique_id=1981702579]
 position = Vector2(500, 500)
-points = PackedVector2Array(-160, 15, -170, 88, -80, 79, -16, -9, 145, -101, 38, -146, 166, -15)
+points = PackedVector2Array(-136, -9, -205, 9, -170, 88, -80, 79, -16, -9, 46, -53, 165, -51, 73, -124, 160, 25)
 
 [node name="Sagittarius" type="Line2D" parent="." unique_id=1410567582]
 position = Vector2(-1000, 1000)
+points = PackedVector2Array(-15, 242, -181, 79, -118, -71, -22, -13, 0, 88, 111, 32, 205, -178, 85, -30, 184, 94, 36, -107, -78, -141)
 
 [node name="Capricorn" type="Line2D" parent="." unique_id=933588729]
 position = Vector2(-500, 1000)
@@ -49,4 +50,4 @@ points = PackedVector2Array(118, 276, 27, 154, -90, 151, -131, 227, -188, 17, -1
 
 [node name="Pisces" type="Line2D" parent="." unique_id=2007756116]
 position = Vector2(500, 1000)
-points = PackedVector2Array(-175, -22, -229, 51, -166, 82, -196, 306, -121, 216, 83, 51, 196, 45, 179, 101, 149, 125, 101, 87)
+points = PackedVector2Array(-175, -22, -229, 51, -166, 82, -196, 306, -121, 216, 3, 73, 111, 39, 126, 94, 98, 122, 48, 98)

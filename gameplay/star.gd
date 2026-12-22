@@ -49,12 +49,10 @@ func _on_mouse_entered() -> void:
 	if recharging and placed:
 		return
 	
-	if get_tree().get_nodes_in_group('Held_Star').size() > 1:
-		return
-	
-	self.add_to_group('Held_Star')
-	captured = false
-	held = true
+	if get_tree().get_nodes_in_group('Held_Star').size() == 0:
+		self.add_to_group('Held_Star')
+		captured = false
+		held = true
 
 func release():
 	self.set_collision_mask_value(2, true)
