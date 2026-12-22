@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cm0u4t8ao3uuj"]
 
-[ext_resource type="Script" uid="uid://r2vfp7nxpphp" path="res://gameplay/spellweaver.gd" id="1_yuk4a"]
+[ext_resource type="Script" uid="uid://r2vfp7nxpphp" path="res://handlers/spell_weaver.gd" id="1_yuk4a"]
 
 [sub_resource type="Gradient" id="Gradient_oqwck"]
 colors = PackedColorArray(0, 1, 0, 1, 1, 0, 0, 1)
