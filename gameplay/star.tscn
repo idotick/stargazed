@@ -4,9 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_wqgga"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_710pl"]
-radius = 5.8309517
+radius = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ts24s"]
+radius = 32.0
+
+[sub_resource type="Curve" id="Curve_ts24s"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Star" type="RigidBody2D" unique_id=1953396322 groups=["Star"]]
 collision_layer = 2
@@ -17,7 +22,7 @@ lock_rotation = true
 script = ExtResource("1_ts24s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164504622]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_wqgga")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1270252202]
@@ -37,5 +42,19 @@ process_callback = 0
 wait_time = 0.3
 one_shot = true
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=965491704]
+emitting = false
+amount = 25
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.5
+emission_shape = 1
+emission_sphere_radius = 128.0
+gravity = Vector2(0, -3920)
+scale_amount_min = 3.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_ts24s")
+
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
 [connection signal="timeout" from="CollisionTimer" to="." method="_on_collision_timer_timeout"]
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

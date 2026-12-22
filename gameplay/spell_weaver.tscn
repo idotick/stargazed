@@ -2,52 +2,124 @@
 
 [ext_resource type="Script" uid="uid://r2vfp7nxpphp" path="res://gameplay/spellweaver.gd" id="1_yuk4a"]
 
+[sub_resource type="Gradient" id="Gradient_oqwck"]
+colors = PackedColorArray(0, 1, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_7isbf"]
+
 [node name="SpellWeaver" type="Node2D" unique_id=164675128]
 script = ExtResource("1_yuk4a")
 
 [node name="Aries" type="Line2D" parent="." unique_id=1099397434]
 position = Vector2(-1000, 0)
 points = PackedVector2Array(-161, -43, -2, -49, 67, -12, 89, 25)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Taurus" type="Line2D" parent="." unique_id=553895037]
 position = Vector2(-500, 0)
 points = PackedVector2Array(120, 73, 87, 32, 16, -21, 1, -79, -81, -168, -30, -53, -107, -58, -159, -88)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Gemini" type="Line2D" parent="." unique_id=2133381543]
 points = PackedVector2Array(163, 91, 133, 37, 118, -109, -27, -129, -156, -126, -171, -44, -159, 15, -68, 31, 125, 3, 157, -173)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Cancer" type="Line2D" parent="." unique_id=223595647]
 position = Vector2(500, 0)
 points = PackedVector2Array(-5, -131, 0, -50, -4, -7, -65, 55, 59, 76)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Leo" type="Line2D" parent="." unique_id=1119559394]
 position = Vector2(-1000, 500)
 points = PackedVector2Array(134, -64, 84, -98, 51, -37, 82, 8, -65, 27, -174, 138, 183, 137, 143, 50, 103, 29)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Virgo" type="Line2D" parent="." unique_id=713489227]
 position = Vector2(-500, 500)
 points = PackedVector2Array(80, -141, 64, -38, -36, -78, -15, 68, 65, 29, 75, 98, 52, 149, 14, 147, -26, 191)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Libra" type="Line2D" parent="." unique_id=1333564818]
 position = Vector2(0, 500)
 points = PackedVector2Array(-181, -5, -31, -110, 113, -74, 68, 79, -60, 94, -62, 133)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Scorpio" type="Line2D" parent="." unique_id=1981702579]
 position = Vector2(500, 500)
 points = PackedVector2Array(-136, -9, -205, 9, -170, 88, -80, 79, -16, -9, 46, -53, 165, -51, 73, -124, 160, 25)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Sagittarius" type="Line2D" parent="." unique_id=1410567582]
 position = Vector2(-1000, 1000)
 points = PackedVector2Array(-15, 242, -181, 79, -118, -71, -22, -13, 0, 88, 111, 32, 205, -178, 85, -30, 184, 94, 36, -107, -78, -141)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Capricorn" type="Line2D" parent="." unique_id=933588729]
 position = Vector2(-500, 1000)
-points = PackedVector2Array(38, -132, 90, 129, 64, 193, -174, 252, -172, 186, -65, 54, 42, -61)
+points = PackedVector2Array(38, -132, 90, 129, 64, 193, -174, 252, -172, 186, 42, -61)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Aquarius" type="Line2D" parent="." unique_id=1297281551]
 position = Vector2(0, 1000)
 points = PackedVector2Array(118, 276, 27, 154, -90, 151, -131, 227, -188, 17, -165, -49, -84, -90, 6, -187, -176, -21, -44, -32, 57, -91)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Pisces" type="Line2D" parent="." unique_id=2007756116]
 position = Vector2(500, 1000)
-points = PackedVector2Array(-175, -22, -229, 51, -166, 82, -196, 306, -121, 216, 3, 73, 111, 39, 126, 94, 98, 122, 48, 98)
+points = PackedVector2Array(-175, -22, -229, 51, -166, 82, -196, 306, 3, 73, 111, 39, 92, 111, 29, 65)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="CastingDelay" type="Timer" parent="." unique_id=1218537109]
+process_callback = 0
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="CastingDelay" to="." method="_on_casting_delay_timeout"]

@@ -2,6 +2,7 @@ extends RigidBody2D
 
 signal harnessed(star: RigidBody2D)
 signal uncasted
+signal casted
 
 const SPEED = 100
 const ORBIT_RADIUS = 200
@@ -49,10 +50,16 @@ func _on_mouse_entered() -> void:
 	if recharging and placed:
 		return
 	
-	if get_tree().get_nodes_in_group('Held_Star').size() == 0:
+	if not placed and get_tree().get_nodes_in_group('Held_Star').size() == 0:
 		self.add_to_group('Held_Star')
 		captured = false
 		held = true
+
+func cast():
+	if not placed:
+		return
+	
+	$CPUParticles2D.emitting = true
 
 func release():
 	self.set_collision_mask_value(2, true)
@@ -65,6 +72,8 @@ func release():
 	placed = false
 	held = false
 
-
 func _on_collision_timer_timeout() -> void:
 	self.set_collision_mask_value(2, false)
+
+func _on_cpu_particles_2d_finished() -> void:
+	casted.emit()

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://db1e3lvlot7ur" path="res://assets/Puny-Characters/Mage-Cyan.png" id="1_72skl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
-size = Vector2(8, 8)
+size = Vector2(12, 14)
 
 [sub_resource type="Animation" id="Animation_8pc20"]
 length = 0.001
@@ -805,20 +805,18 @@ states/Walk/position = Vector2(587.3333, 99.950615)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_s0fd6"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_0qvvg"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jnkla"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_vuvcc"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_l1csw"), "Walk", "Attack", SubResource("AnimationNodeStateMachineTransition_he3mg")]
 graph_offset = Vector2(12, -47)
 
-[sub_resource type="Curve" id="Curve_710pl"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
 [node name="Player" type="CharacterBody2D" unique_id=1816332762]
 script = ExtResource("1_8pc20")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1082175585]
+scale = Vector2(2, 2)
 texture = ExtResource("1_72skl")
 hframes = 24
 vframes = 8
 frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=809529339]
+position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_710pl")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1341045400]
@@ -828,22 +826,8 @@ libraries/ = SubResource("AnimationLibrary_0bayx")
 tree_root = SubResource("AnimationNodeStateMachine_jxb28")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/is_attacking = false
-parameters/conditions/is_idle = false
-parameters/conditions/is_moving = true
+parameters/conditions/is_idle = true
+parameters/conditions/is_moving = false
 parameters/Attack/blend_position = Vector2(0, 0)
 parameters/Idle/blend_position = Vector2(-0.041666687, 0.17283952)
 parameters/Walk/blend_position = Vector2(-0.034909904, 0.6790123)
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=995057920]
-emitting = false
-amount = 25
-lifetime = 0.25
-one_shot = true
-explosiveness = 0.5
-emission_shape = 1
-emission_sphere_radius = 100.0
-gravity = Vector2(0, -1960)
-scale_amount_max = 10.0
-scale_amount_curve = SubResource("Curve_710pl")
-
-[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

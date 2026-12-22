@@ -4,6 +4,7 @@ signal cast_spell(stars: Array[RigidBody2D])
 signal identify_spell(stars: Array[RigidBody2D])
 signal clear_spell
 signal on_cooldown
+signal stop_shake
 
 @onready var n_stars : int = 0
 @onready var captured_stars : Array[RigidBody2D]
@@ -19,6 +20,7 @@ func initiate_stars():
 	for star in stars:
 		star.connect('harnessed', add_star_node)
 		star.connect('uncasted', star_release)
+		star.connect('casted', end_camera_shake)
 
 func add_star_node(star: RigidBody2D):
 	if captured_stars.has(star):
@@ -34,8 +36,10 @@ func star_release() -> void:
 	captured_stars.clear()
 	clear_spell.emit()
 
-
 func _on_spell_weaver_casted_spell() -> void:
 	cast_spell.emit(captured_stars)
 	on_cooldown.emit()
 	$SpellBuffer.start()
+
+func end_camera_shake():
+	stop_shake.emit()

@@ -1,7 +1,5 @@
 extends CharacterBody2D
 
-signal casted
-
 @onready var animation_tree: AnimationTree = $AnimationTree
 
 const SPEED = 150.0
@@ -49,10 +47,3 @@ func update_animation_parameters():
 	animation_tree['parameters/Idle/blend_position'] = prev_direction
 	animation_tree['parameters/Walk/blend_position'] = prev_direction
 	animation_tree['parameters/Attack/blend_position'] = attack_direction
-
-
-func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
-	$CPUParticles2D.emitting = true
-
-func _on_cpu_particles_2d_finished() -> void:
-	casted.emit()

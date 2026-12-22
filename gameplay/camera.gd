@@ -4,7 +4,7 @@ extends Camera2D
 
 @onready var to_shake : bool = false
 @onready var screen_shake : float = 0
-@onready var impulse : float = 10
+@onready var impulse : float = 20
 
 func _process(delta: float) -> void:
 	if to_shake:
@@ -19,5 +19,5 @@ func _process(delta: float) -> void:
 func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
 	to_shake = true
 
-func _on_player_casted() -> void:
+func _on_star_handler_stop_shake() -> void:
 	to_shake = false

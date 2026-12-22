@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvkob5ks0840m"]
+
+[ext_resource type="Script" uid="uid://cbs5prr312bb8" path="res://gameplay/enemy.gd" id="1_61aby"]
+[ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_hvlpy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
+size = Vector2(32, 32)
+
+[node name="Enemy" type="RigidBody2D" unique_id=226877944]
+collision_layer = 0
+lock_rotation = true
+script = ExtResource("1_61aby")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=693327068]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_hvlpy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75828791]
+shape = SubResource("RectangleShape2D_710pl")
