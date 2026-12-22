@@ -3,15 +3,14 @@ extends RigidBody2D
 signal harnessed(star: RigidBody2D)
 signal uncasted
 
-const SPEED = 200
+const SPEED = 100
 const ORBIT_RADIUS = 200
 
 @export var player : CharacterBody2D
-@onready var frozen : bool = false
+@onready var held : bool = false
+@onready var captured : bool = false
 @onready var placed : bool = false
-@onready var mouse_over : bool = false
 @onready var recharging : bool = false
-@onready var essense_harnessed : bool = false
 
 func _ready() -> void:
 	get_tree().current_scene.get_node('Handlers/StarHandler').on_cooldown.connect(_on_cooldown)
@@ -19,18 +18,21 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	linear_velocity = player.velocity
 	
-	if frozen and mouse_over and not essense_harnessed and Input.is_action_just_pressed('cast'):
-		global_position = get_global_mouse_position()
-		essense_harnessed = true
+	if held and not captured and Input.is_action_just_pressed('cast'):
+		self.remove_from_group('Held_Star')
 		harnessed.emit(self)
+		captured = true
 		placed = true
+		held = false
 	elif Input.is_action_just_pressed('uncast'):
 		uncasted.emit()
+		held = false
+		placed = false
 		
-	if frozen and mouse_over and not placed:
+	if held and not placed:
 		global_position = get_global_mouse_position()
 		
-	if frozen:
+	if held or placed:
 		constant_force = Vector2.ZERO
 		return
 	
@@ -44,16 +46,27 @@ func _on_cooldown():
 	recharging = true
 
 func _on_mouse_entered() -> void:
-	if recharging:
+	if recharging and placed:
 		return
-		
-	essense_harnessed = false
-	mouse_over = true
-	frozen = true
-	placed = false
+	
+	if get_tree().get_nodes_in_group('Held_Star').size() > 1:
+		return
+	
+	self.add_to_group('Held_Star')
+	captured = false
+	held = true
 
 func release():
+	self.set_collision_mask_value(2, true)
+	$CollisionTimer.start()
+	
+	if self.is_in_group('Held_Star'):
+		self.remove_from_group('Held_Star')
 	recharging = false
-	essense_harnessed = false
-	mouse_over = false
-	frozen = false
+	captured = false
+	placed = false
+	held = false
+
+
+func _on_collision_timer_timeout() -> void:
+	self.set_collision_mask_value(2, false)

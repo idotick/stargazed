@@ -1,6 +1,7 @@
 extends Node2D
 
 signal cast_spell(stars: Array[RigidBody2D])
+signal identify_spell(stars: Array[RigidBody2D])
 signal clear_spell
 signal on_cooldown
 
@@ -24,14 +25,17 @@ func add_star_node(star: RigidBody2D):
 		return
 	
 	captured_stars.append(star)
-	if len(captured_stars) == n_stars:
-		cast_spell.emit(captured_stars)
-		on_cooldown.emit()
-		$SpellBuffer.start()
+	
+	identify_spell.emit(captured_stars)
 
 func star_release() -> void:
-	for star in captured_stars:
-		star.release()
+	get_tree().call_group('Star', 'release')
 	
 	captured_stars.clear()
 	clear_spell.emit()
+
+
+func _on_spell_weaver_casted_spell() -> void:
+	cast_spell.emit(captured_stars)
+	on_cooldown.emit()
+	$SpellBuffer.start()
