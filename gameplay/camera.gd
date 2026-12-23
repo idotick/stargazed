@@ -12,12 +12,11 @@ func _process(delta: float) -> void:
 	else:
 		screen_shake = move_toward(screen_shake, 0, 100)
 	
-	self.global_position = player.global_position
 	offset = Vector2(randf_range(-screen_shake, screen_shake),
 					randf_range(-screen_shake, screen_shake))
 
 func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
 	to_shake = true
 
-func _on_star_handler_stop_shake() -> void:
+func _on_star_handler_finish_spell() -> void:
 	to_shake = false

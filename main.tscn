@@ -3,22 +3,24 @@
 [ext_resource type="PackedScene" uid="uid://bnwvoxf64pkcn" path="res://gameplay/player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cpwx340wcxowf" path="res://gameplay/camera.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://b0jyd2hecsi3e" path="res://gameplay/star.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c22pcqgfs2bky" path="res://handlers/spell_caster.tscn" id="5_5vw27"]
 [ext_resource type="PackedScene" uid="uid://cm0u4t8ao3uuj" path="res://handlers/spell_weaver.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://c4r3pm17gjttu" path="res://handlers/star_handler.gd" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://clxnmgpqqffqv" path="res://handlers/mob_spawner.gd" id="6_272bh"]
+[ext_resource type="Script" uid="uid://kxj33u6mfex6" path="res://handlers/game_timer.gd" id="7_272bh"]
 
 [node name="Main" type="Node2D" unique_id=1247904285]
 
 [node name="World" type="Node2D" parent="." unique_id=1388298730]
 
-[node name="SpellWeaver" parent="World" unique_id=164675128 instance=ExtResource("5_lquwl")]
-
-[node name="Player" parent="World" unique_id=1124345741 instance=ExtResource("1_ig7tw")]
-
 [node name="Camera" type="Camera2D" parent="World" unique_id=855845880]
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 script = ExtResource("2_0xm2m")
+
+[node name="SpellWeaver" parent="World" unique_id=164675128 instance=ExtResource("5_lquwl")]
+
+[node name="SpellCaster" parent="World" unique_id=828183375 instance=ExtResource("5_5vw27")]
 
 [node name="Star" parent="World" unique_id=1953396322 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
 position = Vector2(50, 0)
@@ -35,6 +37,11 @@ player = NodePath("../Player")
 [node name="Star4" parent="World" unique_id=2035092390 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
 position = Vector2(0, 50)
 player = NodePath("../Player")
+
+[node name="Player" parent="World" unique_id=1124345741 instance=ExtResource("1_ig7tw")]
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="World/Player" unique_id=345410858]
+remote_path = NodePath("../../Camera")
 
 [node name="Handlers" type="Node2D" parent="." unique_id=531844331]
 
@@ -54,20 +61,42 @@ process_callback = 0
 wait_time = 3.0
 autostart = true
 
+[node name="GameTimer" type="Node2D" parent="Handlers" unique_id=2049435740]
+script = ExtResource("7_272bh")
+
+[node name="Timer" type="Timer" parent="Handlers/GameTimer" unique_id=159190979]
+process_callback = 0
+wait_time = 600.0
+autostart = true
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
 
 [node name="Label" type="Label" parent="UI" unique_id=1486187730]
-offset_right = 40.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -42.0
 offset_bottom = 23.0
+grow_horizontal = 0
+offset_transform_enabled = true
+
+[node name="Time" type="Label" parent="UI" unique_id=1188721594]
+offset_right = 42.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.5, 0.5)
+text = "10:00"
 
 [node name="ScreenFX" type="CanvasLayer" parent="." unique_id=783333300]
 
+[connection signal="casted_spell" from="World/SpellWeaver" to="World/SpellCaster" method="_on_spell_weaver_casted_spell"]
 [connection signal="casted_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="_on_spell_weaver_casted_spell"]
+[connection signal="cast_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_cast_spell"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_cast_spell"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/Player" method="_on_star_handler_cast_spell"]
-[connection signal="cast_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_cast_spell"]
 [connection signal="clear_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_clear_spell"]
+[connection signal="finish_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_finish_spell"]
+[connection signal="finish_spell" from="Handlers/StarHandler" to="World/Player" method="_on_star_handler_finish_spell"]
 [connection signal="identify_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_identify_spell"]
-[connection signal="stop_shake" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_stop_shake"]
 [connection signal="timeout" from="Handlers/StarHandler/SpellBuffer" to="Handlers/StarHandler" method="star_release"]
 [connection signal="timeout" from="Handlers/MobSpawner/Timer" to="Handlers/MobSpawner" method="_on_timer_timeout"]

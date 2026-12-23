@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c22pcqgfs2bky"]
+
+[ext_resource type="Script" uid="uid://bv0c820kul3kj" path="res://handlers/spell_caster.gd" id="1_mbadd"]
+[ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_nycli"]
+[ext_resource type="Script" uid="uid://coh7lvvcy3niv" path="res://gameplay/projectile.gd" id="3_nycli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
+size = Vector2(32, 32)
+
+[sub_resource type="Curve" id="Curve_nycli"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.26262626, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="SpellCaster" type="Node2D" unique_id=828183375]
+script = ExtResource("1_mbadd")
+
+[node name="Aries" type="RigidBody2D" parent="." unique_id=508959914]
+visible = false
+collision_layer = 8
+collision_mask = 0
+input_pickable = true
+freeze = true
+linear_damp = 0.1
+angular_damp = 1.0
+script = ExtResource("3_nycli")
+metadata/_custom_type_script = "uid://coh7lvvcy3niv"
+
+[node name="Sprite2D" type="Sprite2D" parent="Aries" unique_id=1068978730]
+modulate = Color(1, 0.36862746, 0, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_nycli")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Aries" unique_id=1655267610]
+shape = SubResource("RectangleShape2D_710pl")
+disabled = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Aries" unique_id=2132236490]
+emission_shape = 3
+emission_rect_extents = Vector2(16, 16)
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+scale_amount_curve = SubResource("Curve_nycli")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886635098]
+visible = false
+modulate = Color(1, 0, 1, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nycli")

@@ -1,6 +1,6 @@
 extends Node2D
 
-signal casted_spell
+signal casted_spell(spells: Array[Line2D])
 
 const ACCURACY = 0.55
 
@@ -71,4 +71,4 @@ func _on_star_handler_identify_spell(stars: Array[RigidBody2D]) -> void:
 
 func _on_casting_delay_timeout() -> void:
 	if true_matches.size() > 0:
-		casted_spell.emit()
+		casted_spell.emit(true_matches)

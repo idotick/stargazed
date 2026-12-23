@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
 size = Vector2(32, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61aby"]
+size = Vector2(32, 32)
+
 [node name="Enemy" type="RigidBody2D" unique_id=226877944]
 collision_layer = 0
 lock_rotation = true
@@ -17,3 +20,12 @@ texture = ExtResource("2_hvlpy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75828791]
 shape = SubResource("RectangleShape2D_710pl")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=199532925]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1573706367]
+shape = SubResource("RectangleShape2D_61aby")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
