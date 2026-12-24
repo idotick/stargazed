@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bv0c820kul3kj" path="res://handlers/spell_caster.gd" id="1_mbadd"]
 [ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_nycli"]
+[ext_resource type="Script" uid="uid://d4ni1h3w4y1nt" path="res://gameplay/tracking_projectile.gd" id="2_reyng"]
 [ext_resource type="Script" uid="uid://coh7lvvcy3niv" path="res://gameplay/projectile.gd" id="3_nycli"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
@@ -11,23 +12,22 @@ size = Vector2(32, 32)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.26262626, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxb28"]
+size = Vector2(512, 512)
+
 [node name="SpellCaster" type="Node2D" unique_id=828183375]
 script = ExtResource("1_mbadd")
 
-[node name="Aries" type="RigidBody2D" parent="." unique_id=508959914]
+[node name="Aries" type="RigidBody2D" parent="." unique_id=1047827772]
+visible = false
 collision_layer = 8
 collision_mask = 0
 input_pickable = true
 freeze = true
 linear_damp = 0.1
 angular_damp = 1.0
-script = ExtResource("3_nycli")
-metadata/_custom_type_script = "uid://coh7lvvcy3niv"
-
-[node name="Sprite2D" type="Sprite2D" parent="Aries" unique_id=1068978730]
-modulate = Color(1, 0.36862746, 0, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_nycli")
+script = ExtResource("2_reyng")
+metadata/_custom_type_script = "uid://d4ni1h3w4y1nt"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aries" unique_id=1655267610]
 shape = SubResource("RectangleShape2D_710pl")
@@ -36,11 +36,51 @@ disabled = true
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Aries" unique_id=2132236490]
 emission_shape = 3
 emission_rect_extents = Vector2(16, 16)
+gravity = Vector2(0, 0)
 scale_amount_min = 3.0
 scale_amount_max = 7.0
 scale_amount_curve = SubResource("Curve_nycli")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886635098]
-modulate = Color(1, 0, 1, 1)
-scale = Vector2(0.1, 0.1)
+[node name="Sprite2D" type="Sprite2D" parent="Aries" unique_id=1068978730]
+modulate = Color(1, 0.36862746, 0, 1)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_nycli")
+
+[node name="Libra" type="Area2D" parent="." unique_id=1659731001]
+visible = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Libra" unique_id=753273787]
+self_modulate = Color(1, 1, 1, 0.2509804)
+scale = Vector2(4, 4)
+texture = ExtResource("2_nycli")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Libra" unique_id=1269443993]
+shape = SubResource("RectangleShape2D_jxb28")
+
+[node name="Cancer" type="RigidBody2D" parent="." unique_id=990870128]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_nycli")
+metadata/_custom_type_script = "uid://coh7lvvcy3niv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cancer" unique_id=243702845]
+shape = SubResource("RectangleShape2D_710pl")
+disabled = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Cancer" unique_id=772332415]
+emission_shape = 3
+emission_rect_extents = Vector2(16, 16)
+gravity = Vector2(0, 0)
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+scale_amount_curve = SubResource("Curve_nycli")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cancer" unique_id=1737227546]
+modulate = Color(0.27450982, 0.34117648, 1, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_nycli")
+
+[connection signal="body_entered" from="Libra" to="." method="_on_libra_body_entered"]
+[connection signal="body_exited" from="Libra" to="." method="_on_libra_body_exited"]

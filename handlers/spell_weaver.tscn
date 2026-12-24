@@ -12,7 +12,16 @@ script = ExtResource("1_yuk4a")
 
 [node name="Aries" type="Line2D" parent="." unique_id=1099397434]
 position = Vector2(-1000, 0)
-points = PackedVector2Array(-161, -43, -2, -49, 70, -27, 89, 25)
+points = PackedVector2Array(-161, -43, 70, -27, 89, 25)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Cancer" type="Line2D" parent="." unique_id=223595647]
+position = Vector2(500, 0)
+points = PackedVector2Array(-5, -131, -4, -7, -65, 55, 57, 55)
 width = 5.0
 gradient = SubResource("Gradient_oqwck")
 texture = SubResource("CanvasTexture_7isbf")
@@ -21,7 +30,7 @@ end_cap_mode = 2
 
 [node name="Leo" type="Line2D" parent="." unique_id=1119559394]
 position = Vector2(-1000, 500)
-points = PackedVector2Array(134, -64, 84, -98, 51, -37, 82, 8, -65, 27, -174, 138, 183, 137, 143, 50, 103, 29)
+points = PackedVector2Array(134, -64, 84, -98, 51, -37, 82, 8, -174, 138, 183, 137, 100, 24)
 width = 5.0
 gradient = SubResource("Gradient_oqwck")
 texture = SubResource("CanvasTexture_7isbf")
@@ -30,7 +39,7 @@ end_cap_mode = 2
 
 [node name="Virgo" type="Line2D" parent="." unique_id=713489227]
 position = Vector2(-500, 500)
-points = PackedVector2Array(80, -141, 64, -38, -36, -78, -15, 68, 65, 29, 75, 98, 52, 149, 14, 147, -26, 191)
+points = PackedVector2Array(66, -166, 35, -55, -16, -37, -39, 72, 62, 70, 0, 204)
 width = 5.0
 gradient = SubResource("Gradient_oqwck")
 texture = SubResource("CanvasTexture_7isbf")
@@ -39,16 +48,7 @@ end_cap_mode = 2
 
 [node name="Libra" type="Line2D" parent="." unique_id=1333564818]
 position = Vector2(0, 500)
-points = PackedVector2Array(-199, -9, -153.56868, -24.20192, -31, -110, 113, -74, 68, 79, -60, 94)
-width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
-begin_cap_mode = 2
-end_cap_mode = 2
-
-[node name="Sagittarius" type="Line2D" parent="." unique_id=1410567582]
-position = Vector2(-1000, 1000)
-points = PackedVector2Array(93, 256, -35, 245, -227, 125, -187, 32, -18, 31, 0, 73, 214, 92, 266, -27, 193, -17, 126, -89, 54, -31, 0, -23, -40, -121, -67, -90, -209, -150)
+points = PackedVector2Array(-199, -9, -31, -110, 113, -74, 68, 79)
 width = 5.0
 gradient = SubResource("Gradient_oqwck")
 texture = SubResource("CanvasTexture_7isbf")
@@ -57,7 +57,7 @@ end_cap_mode = 2
 
 [node name="Aquarius" type="Line2D" parent="." unique_id=1297281551]
 position = Vector2(0, 1000)
-points = PackedVector2Array(68, 77, -4, 251, -37, 147, -11, 53, -84, -121, -124, -49, -182, -52, -210, -21, -140, 101, -184, 156, -102, 285)
+points = PackedVector2Array(-4, 251, -11, 53, -84, -121, -210, -21, -140, 101, -184, 156, -102, 285)
 width = 5.0
 gradient = SubResource("Gradient_oqwck")
 texture = SubResource("CanvasTexture_7isbf")
@@ -71,15 +71,6 @@ one_shot = true
 
 [node name="other" type="Node2D" parent="." unique_id=885387422]
 visible = false
-
-[node name="Cancer" type="Line2D" parent="other" unique_id=223595647]
-position = Vector2(500, 0)
-points = PackedVector2Array(-5, -131, 0, -50, -4, -7, -65, 55, 59, 76)
-width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
-begin_cap_mode = 2
-end_cap_mode = 2
 
 [node name="Taurus" type="Line2D" parent="other" unique_id=553895037]
 position = Vector2(-500, 0)
@@ -101,6 +92,15 @@ end_cap_mode = 2
 [node name="Scorpio" type="Line2D" parent="other" unique_id=1981702579]
 position = Vector2(500, 500)
 points = PackedVector2Array(-136, -9, -205, 9, -170, 88, -80, 79, -16, -9, 46, -53, 165, -51, 73, -124, 160, 25)
+width = 5.0
+gradient = SubResource("Gradient_oqwck")
+texture = SubResource("CanvasTexture_7isbf")
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Sagittarius" type="Line2D" parent="other" unique_id=1410567582]
+position = Vector2(-1000, 1000)
+points = PackedVector2Array(93, 256, -227, 125, -187, 32, 0, 73, 214, 92, 266, -27, 193, -17, 126, -89, 0, -23, -209, -150)
 width = 5.0
 gradient = SubResource("Gradient_oqwck")
 texture = SubResource("CanvasTexture_7isbf")

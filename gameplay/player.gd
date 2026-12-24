@@ -37,7 +37,7 @@ func _physics_process(_delta: float):
 	if Input.is_action_just_pressed('uncast'):
 		casting = false
 	
-	if direction and not attacking and not casting:
+	if direction and not attacking:
 		velocity = direction * SPEED
 	else:
 		velocity = Vector2.ZERO

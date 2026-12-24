@@ -47,19 +47,10 @@ _data = {
 &"hurt": SubResource("Animation_hvlpy")
 }
 
-[node name="Enemy" type="RigidBody2D" unique_id=226877944]
+[node name="Enemy" type="RigidBody2D" unique_id=226877944 groups=["Enemy"]]
 collision_layer = 4
 lock_rotation = true
 script = ExtResource("1_61aby")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=693327068]
-clip_children = 2
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_hvlpy")
-
-[node name="Polygon2D" type="Polygon2D" parent="Sprite2D" unique_id=2128445272]
-visible = false
-polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75828791]
 shape = SubResource("RectangleShape2D_710pl")
@@ -74,6 +65,15 @@ shape = SubResource("RectangleShape2D_61aby")
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1175248548]
 visible = false
 polygon = PackedVector2Array(-32, -20, 32, -20, 32, -25, -32, -25)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=693327068]
+clip_children = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_hvlpy")
+
+[node name="Polygon2D" type="Polygon2D" parent="Sprite2D" unique_id=2128445272]
+visible = false
+polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1776448894]
 offset_left = -25.0

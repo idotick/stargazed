@@ -3,8 +3,7 @@ class_name Projectile
 extends RigidBody2D
 
 @export var damage : int = 4
-@export var speed : float = 250
-@export var particle_speed : float = 980
+@export var speed : float = 500
 @export var travel_direction : Vector2
 @export var original := true
 
@@ -16,7 +15,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	linear_velocity = speed * travel_direction
-	$CPUParticles2D.gravity = -travel_direction * particle_speed
 	$CPUParticles2D.emitting = true
 
 func delete():
