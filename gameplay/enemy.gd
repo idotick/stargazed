@@ -1,5 +1,9 @@
+class_name Enemy
+
 extends RigidBody2D
 
+@export var sprite_texture : Texture
+@export var collision_shape : Shape2D
 @export var max_hp : int = 8
 @export var damage : int = 2
 @export var speed : float = 50
@@ -16,7 +20,14 @@ extends RigidBody2D
 	get():
 		return health
 
+func set_collision_state(state: bool):
+	$CollisionShape2D.disabled = state
+	$Hurtbox/CollisionShape2D.disabled = state
+
 func _ready() -> void:
+	$Sprite2D.texture = sprite_texture
+	$Hurtbox/CollisionShape2D.shape = collision_shape
+	$CollisionShape2D.shape = collision_shape
 	$ProgressBar.max_value = max_hp
 	$ProgressBar.value = health
 

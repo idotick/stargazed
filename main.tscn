@@ -8,7 +8,12 @@
 [ext_resource type="Script" uid="uid://c4r3pm17gjttu" path="res://handlers/star_handler.gd" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://clxnmgpqqffqv" path="res://handlers/mob_spawner.gd" id="6_272bh"]
 [ext_resource type="Script" uid="uid://kxj33u6mfex6" path="res://handlers/game_timer.gd" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://dvkob5ks0840m" path="res://gameplay/enemy.tscn" id="8_4c57u"]
+[ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="9_efxa6"]
 [ext_resource type="Script" uid="uid://bkiqli85l2x1v" path="res://handlers/hp_handler.gd" id="9_kek77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(32, 32)
 
 [node name="Main" type="Node2D" unique_id=1247904285]
 
@@ -64,6 +69,33 @@ one_shot = true
 
 [node name="MobSpawner" type="Node2D" parent="Handlers" unique_id=551154189]
 script = ExtResource("6_272bh")
+
+[node name="Enemy" parent="Handlers/MobSpawner" unique_id=226877944 instance=ExtResource("8_4c57u")]
+visible = false
+sleeping = true
+freeze = true
+sprite_texture = ExtResource("9_efxa6")
+collision_shape = SubResource("RectangleShape2D_efxa6")
+
+[node name="Enemy2" parent="Handlers/MobSpawner" unique_id=1736841263 instance=ExtResource("8_4c57u")]
+visible = false
+modulate = Color(1, 0.38431373, 1, 1)
+sleeping = true
+freeze = true
+sprite_texture = ExtResource("9_efxa6")
+collision_shape = SubResource("RectangleShape2D_efxa6")
+max_hp = 30
+damage = 4
+
+[node name="Enemy3" parent="Handlers/MobSpawner" unique_id=1438752329 instance=ExtResource("8_4c57u")]
+visible = false
+modulate = Color(1, 1, 0.14509805, 1)
+sleeping = true
+freeze = true
+sprite_texture = ExtResource("9_efxa6")
+collision_shape = SubResource("RectangleShape2D_efxa6")
+max_hp = 15
+damage = 6
 
 [node name="Timer" type="Timer" parent="Handlers/MobSpawner" unique_id=1297504010]
 process_callback = 0

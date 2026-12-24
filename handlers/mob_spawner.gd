@@ -4,20 +4,31 @@ const SPAWN_RADIUS = 100
 
 @onready var RNG := RandomNumberGenerator.new()
 
-@onready var enemy_scene : PackedScene = preload("res://gameplay/enemy.tscn")
 @onready var world : Node2D = get_tree().current_scene.get_node('World')
 @onready var camera : Camera2D = get_tree().current_scene.get_node('World/Camera')
 
-var camera_start : Vector2
-var camera_end : Vector2
+@onready var camera_start : Vector2
+@onready var camera_end : Vector2
 
-func _physics_process(delta: float) -> void:
+@onready var enemy_types : Array[RigidBody2D]
+
+func _ready():
+	for child in get_children():
+		if child is Enemy:
+			enemy_types.append(child)
+
+func _physics_process(delta: float):
 	camera_start = camera.global_position - get_viewport_rect().size / (2 * camera.zoom)
 	camera_end = camera.global_position + get_viewport_rect().size / (2 * camera.zoom)
 
-func _on_timer_timeout() -> void:
+func _on_timer_timeout():
 	RNG.randomize()
-	var enemy : RigidBody2D = enemy_scene.instantiate()
+	var enemy : RigidBody2D = enemy_types.pick_random().duplicate()
+	
+	enemy.set_collision_state(false)
+	enemy.add_to_group('Enemy')
+	enemy.sleeping = false
+	enemy.freeze = false
 	
 	var is_horizontal = bool([0, 1].pick_random())
 	var direction = Vector2([-1, 1].pick_random(), [-1, 1].pick_random())
@@ -36,4 +47,5 @@ func _on_timer_timeout() -> void:
 		enemy.global_position.y = RNG.randf_range(camera_end.y, camera_end.y + SPAWN_RADIUS)
 	
 	world.add_child(enemy)
+	enemy.show()
 	$Timer.wait_time = RNG.randf_range(0.1, 5)

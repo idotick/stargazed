@@ -69,7 +69,7 @@ func _on_star_handler_finish_spell() -> void:
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	hurting = true
-	health -= 2
+	health -= body.damage
 
 func _on_hp_changed(hp: int) -> void:
 	if health <= 0:
