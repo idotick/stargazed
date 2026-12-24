@@ -5,6 +5,7 @@ signal liberate
 @onready var world : Node2D = get_tree().current_scene.get_node('World')
 @onready var player : CharacterBody2D = world.get_node('Player')
 
+@onready var libra_on_cooldown := false
 @onready var body_in_aoe : Array[RigidBody2D]
 
 func _on_spell_weaver_casted_spell(spells: Array[Line2D]) -> void:
@@ -52,11 +53,16 @@ func cancer():
 		await get_tree().create_timer(0.1).timeout
 
 func libra():
+	if libra_on_cooldown:
+		return
+	
 	for body in body_in_aoe:
 		body.reduce_hp()
 	
 	$Libra.show()
 	await get_tree().create_timer(30).timeout
+	libra_on_cooldown = true
+	$Libra/Timer.start()
 	$Libra.hide()
 
 func _on_libra_body_entered(body: Node2D) -> void:
@@ -70,3 +76,6 @@ func _on_libra_body_entered(body: Node2D) -> void:
 
 func _on_libra_body_exited(body: Node2D) -> void:
 	body_in_aoe.erase(body)
+
+func _on_libra_timer_timeout() -> void:
+	libra_on_cooldown = false

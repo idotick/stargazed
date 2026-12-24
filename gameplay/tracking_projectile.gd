@@ -23,3 +23,7 @@ func _physics_process(delta: float) -> void:
 	
 	linear_velocity = speed * global_position.direction_to(closest_enemy.global_position)
 	$CPUParticles2D.emitting = true
+
+func delete():
+	await get_tree().create_timer(1).timeout
+	queue_free()

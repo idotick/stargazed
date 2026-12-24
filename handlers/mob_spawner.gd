@@ -36,4 +36,4 @@ func _on_timer_timeout() -> void:
 		enemy.global_position.y = RNG.randf_range(camera_end.y, camera_end.y + SPAWN_RADIUS)
 	
 	world.add_child(enemy)
-	$Timer.wait_time = RNG.randi_range(3, 20)
+	$Timer.wait_time = RNG.randf_range(0.1, 5)

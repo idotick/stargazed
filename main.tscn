@@ -39,6 +39,10 @@ player = NodePath("../Player")
 position = Vector2(0, 50)
 player = NodePath("../Player")
 
+[node name="Star5" parent="World" unique_id=1021169020 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(94, 72)
+player = NodePath("../Player")
+
 [node name="Player" parent="World" unique_id=1124345741 instance=ExtResource("1_ig7tw")]
 z_index = 7
 

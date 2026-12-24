@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_nycli"]
 [ext_resource type="Script" uid="uid://d4ni1h3w4y1nt" path="res://gameplay/tracking_projectile.gd" id="2_reyng"]
 [ext_resource type="Script" uid="uid://coh7lvvcy3niv" path="res://gameplay/projectile.gd" id="3_nycli"]
+[ext_resource type="Texture2D" uid="uid://bs4itwx0a47bm" path="res://assets/symbols/libra.png" id="4_ekmt5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
 size = Vector2(32, 32)
@@ -13,7 +14,18 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.26262626, 1), 0.0, 0.0, 0, 0, 
 point_count = 3
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jxb28"]
-size = Vector2(512, 512)
+size = Vector2(160, 160)
+
+[sub_resource type="Gradient" id="Gradient_ekmt5"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0.6156863)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k2rp5"]
+gradient = SubResource("Gradient_ekmt5")
+width = 80
+height = 80
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.88920456, 0.88920456)
 
 [node name="SpellCaster" type="Node2D" unique_id=828183375]
 script = ExtResource("1_mbadd")
@@ -28,6 +40,7 @@ freeze = true
 linear_damp = 0.1
 angular_damp = 1.0
 script = ExtResource("2_reyng")
+speed = 700.0
 metadata/_custom_type_script = "uid://d4ni1h3w4y1nt"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aries" unique_id=1655267610]
@@ -52,19 +65,34 @@ visible = false
 collision_layer = 0
 collision_mask = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="Libra" unique_id=753273787]
-self_modulate = Color(1, 1, 1, 0.2509804)
-scale = Vector2(4, 4)
-texture = ExtResource("2_nycli")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Libra" unique_id=1269443993]
 shape = SubResource("RectangleShape2D_jxb28")
 
+[node name="Sprite2D" type="Sprite2D" parent="Libra" unique_id=753273787]
+self_modulate = Color(1, 1, 1, 0.5019608)
+scale = Vector2(2, 2)
+texture = ExtResource("4_ekmt5")
+
+[node name="Polygon2D" type="Polygon2D" parent="Libra/Sprite2D" unique_id=1003756300]
+self_modulate = Color(1, 1, 1, 0.30980393)
+show_behind_parent = true
+position = Vector2(-60, -60)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_k2rp5")
+polygon = PackedVector2Array(0, 0, 80, 0, 80, 80, 0, 80)
+
+[node name="Timer" type="Timer" parent="Libra" unique_id=1376467724]
+process_callback = 0
+wait_time = 120.0
+one_shot = true
+
 [node name="Cancer" type="RigidBody2D" parent="." unique_id=990870128]
+visible = false
 collision_layer = 8
 collision_mask = 0
 gravity_scale = 0.0
 script = ExtResource("3_nycli")
+damage = 2
 metadata/_custom_type_script = "uid://coh7lvvcy3niv"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cancer" unique_id=243702845]
@@ -86,3 +114,4 @@ texture = ExtResource("2_nycli")
 
 [connection signal="body_entered" from="Libra" to="." method="_on_libra_body_entered"]
 [connection signal="body_exited" from="Libra" to="." method="_on_libra_body_exited"]
+[connection signal="timeout" from="Libra/Timer" to="." method="_on_libra_timer_timeout"]

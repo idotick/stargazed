@@ -48,7 +48,7 @@ end_cap_mode = 2
 
 [node name="Libra" type="Line2D" parent="." unique_id=1333564818]
 position = Vector2(0, 500)
-points = PackedVector2Array(-199, -9, -31, -110, 113, -74, 68, 79)
+points = PackedVector2Array(-199, -9, -31, -110, 113, -74, 42, 80, -15, 94)
 width = 5.0
 gradient = SubResource("Gradient_oqwck")
 texture = SubResource("CanvasTexture_7isbf")

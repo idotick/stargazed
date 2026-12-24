@@ -29,8 +29,8 @@ func reduce_hp():
 		return
 	
 	modulate = Color('fffe58')
-	$ProgressBar.max_value = 4
-	health = 4 * health/max_hp
+	$ProgressBar.max_value = 2
+	health = 2 * health/max_hp
 	$ProgressBar.value = health
 	liberated = true
 
