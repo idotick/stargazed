@@ -12,23 +12,22 @@ func _on_spell_weaver_casted_spell(spells: Array[Line2D]) -> void:
 		get(spell.name.to_lower()).call()
 
 func aries():
-	var true_spell = $Aries.duplicate()
+	var rams : Array[TrackingProjectile]
+	for i in range(0, 360, 90):
+		var spell = $Aries.duplicate()
+			
+		spell.original = false
+		spell.freeze = false
+		spell.get_node('CollisionShape2D').disabled = false
 		
-	true_spell.original = false
-	true_spell.freeze = false
-	true_spell.get_node('CollisionShape2D').disabled = false
-	
-	true_spell.global_position = player.global_position
-	true_spell.travel_direction = global_position.direction_to(get_global_mouse_position())
-	
-	for i in [90, 180, 270]:
-		var dup_spell = true_spell.duplicate()
-		dup_spell.travel_direction = dup_spell.travel_direction.rotated(i * PI/180)
-		world.add_child(dup_spell)
-		dup_spell.show()
-	
-	world.add_child(true_spell)
-	true_spell.show()
+		spell.global_position = player.global_position
+		spell.travel_direction = global_position.direction_to(get_global_mouse_position()).rotated(i * PI/180)
+		
+		rams.append(spell)
+		
+	for ram in rams:
+		world.add_child(ram)
+		ram.show()
 
 func cancer():
 	for i in range(0, 720, 20):

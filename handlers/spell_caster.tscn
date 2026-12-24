@@ -23,6 +23,7 @@ visible = false
 collision_layer = 8
 collision_mask = 0
 input_pickable = true
+gravity_scale = 0.0
 freeze = true
 linear_damp = 0.1
 angular_damp = 1.0
@@ -62,6 +63,7 @@ shape = SubResource("RectangleShape2D_jxb28")
 [node name="Cancer" type="RigidBody2D" parent="." unique_id=990870128]
 collision_layer = 8
 collision_mask = 0
+gravity_scale = 0.0
 script = ExtResource("3_nycli")
 metadata/_custom_type_script = "uid://coh7lvvcy3niv"
 
