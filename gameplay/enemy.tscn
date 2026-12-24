@@ -9,23 +9,80 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61aby"]
 size = Vector2(32, 32)
 
+[sub_resource type="Animation" id="Animation_61aby"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Polygon2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_hvlpy"]
+resource_name = "hurt"
+length = 0.33335000993460423
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Polygon2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qu0sj"]
+_data = {
+&"RESET": SubResource("Animation_61aby"),
+&"hurt": SubResource("Animation_hvlpy")
+}
+
 [node name="Enemy" type="RigidBody2D" unique_id=226877944]
-collision_layer = 0
+collision_layer = 4
 lock_rotation = true
 script = ExtResource("1_61aby")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=693327068]
+clip_children = 2
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_hvlpy")
+
+[node name="Polygon2D" type="Polygon2D" parent="Sprite2D" unique_id=2128445272]
+visible = false
+polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75828791]
 shape = SubResource("RectangleShape2D_710pl")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=199532925]
-collision_layer = 4
+collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1573706367]
 shape = SubResource("RectangleShape2D_61aby")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1175248548]
+visible = false
+polygon = PackedVector2Array(-32, -20, 32, -20, 32, -25, -32, -25)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1776448894]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -20.0
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=82466823]
+libraries/ = SubResource("AnimationLibrary_qu0sj")
 
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

@@ -15,7 +15,6 @@ point_count = 3
 script = ExtResource("1_mbadd")
 
 [node name="Aries" type="RigidBody2D" parent="." unique_id=508959914]
-visible = false
 collision_layer = 8
 collision_mask = 0
 input_pickable = true
@@ -42,7 +41,6 @@ scale_amount_max = 7.0
 scale_amount_curve = SubResource("Curve_nycli")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886635098]
-visible = false
 modulate = Color(1, 0, 1, 1)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_nycli")

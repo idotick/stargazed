@@ -2,7 +2,7 @@ extends Node2D
 
 signal casted_spell(spells: Array[Line2D])
 
-const ACCURACY = 0.55
+const ACCURACY = 0.6
 
 @onready var constellations : Array[Line2D]
 @onready var tentative_points : Array[Vector2]
@@ -48,7 +48,7 @@ func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
 		points.append(star.global_position)
 	
 	get_tree().call_group('Star', 'cast')
-	
+	points.sort()
 	queue_redraw()
 	get_tree().current_scene.get_node('UI/Label').set_text(str(identify_constellation(points)))
 
