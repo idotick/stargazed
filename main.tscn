@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cm0u4t8ao3uuj" path="res://handlers/spell_weaver.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://c4r3pm17gjttu" path="res://handlers/star_handler.gd" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://clxnmgpqqffqv" path="res://handlers/mob_spawner.gd" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://ylet07swfl7a" path="res://assets/spacebg.png" id="6_dg77c"]
 [ext_resource type="Script" uid="uid://kxj33u6mfex6" path="res://handlers/game_timer.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dvkob5ks0840m" path="res://gameplay/enemy.tscn" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="9_efxa6"]
@@ -56,6 +57,16 @@ remote_path = NodePath("../../Camera")
 
 [node name="RemoteTransform2D2" type="RemoteTransform2D" parent="World/Player" unique_id=747384733]
 remote_path = NodePath("../../SpellCaster")
+
+[node name="Parallax2D" type="Parallax2D" parent="World" unique_id=1952556681]
+modulate = Color(1, 1, 1, 0.6156863)
+z_index = -5
+scale = Vector2(2, 2)
+repeat_size = Vector2(640, 360)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Parallax2D" unique_id=846443787]
+texture = ExtResource("6_dg77c")
 
 [node name="Handlers" type="Node2D" parent="." unique_id=531844331]
 
