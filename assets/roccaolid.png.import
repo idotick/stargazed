@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3noeoh02ursp"
-path="res://.godot/imported/Orc-Peon-Cyan.png-0ed113748b647ea08168f9191472d569.ctex"
+uid="uid://cn2p0etc57npe"
+path="res://.godot/imported/roccaolid.png-4e9f8dda6e847dac080d221b2c447108.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Puny-Characters/Orc-Peon-Cyan.png"
-dest_files=["res://.godot/imported/Orc-Peon-Cyan.png-0ed113748b647ea08168f9191472d569.ctex"]
+source_file="res://assets/roccaolid.png"
+dest_files=["res://.godot/imported/roccaolid.png-4e9f8dda6e847dac080d221b2c447108.ctex"]
 
 [params]
 

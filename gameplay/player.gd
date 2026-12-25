@@ -25,6 +25,10 @@ const SPEED = 150.0
 @onready var input_frozen := false
 
 func _physics_process(_delta: float):
+	if input_frozen:
+		velocity = Vector2.ZERO
+		return
+	
 	direction = Input.get_vector('move_left', 'move_right', 'move_up', 'move_down')
 	
 	if direction != Vector2.ZERO:
@@ -46,19 +50,19 @@ func _physics_process(_delta: float):
 	update_animation_parameters()
 
 func update_animation_parameters():
-	animation_tree['parameters/conditions/is_casting'] = casting
-	animation_tree['parameters/conditions/is_attacking'] = attacking
+	animation_tree.set('parameters/conditions/is_casting', casting)
+	animation_tree.set('parameters/conditions/is_attacking', attacking)
 	
-	animation_tree['parameters/conditions/is_idle'] = direction == Vector2.ZERO and not casting
-	animation_tree['parameters/conditions/is_moving'] = direction != Vector2.ZERO and not casting
+	animation_tree.set('parameters/conditions/is_idle', direction == Vector2.ZERO and not casting)
+	animation_tree.set('parameters/conditions/is_moving', direction != Vector2.ZERO and not casting)
 	
-	animation_tree['parameters/conditions/is_hurt'] = hurting
-	animation_tree['parameters/conditions/is_dying'] = dead
+	animation_tree.set('parameters/conditions/is_hurt', hurting)
+	animation_tree.set('parameters/conditions/is_dying', dead)
 	
-	animation_tree['parameters/Hurt/blend_position'] = prev_direction
-	animation_tree['parameters/Idle/blend_position'] = prev_direction
-	animation_tree['parameters/Walk/blend_position'] = prev_direction
-	animation_tree['parameters/Attack/blend_position'] = attack_direction
+	animation_tree.set('parameters/Hurt/blend_position', prev_direction)
+	animation_tree.set('parameters/Idle/blend_position', prev_direction)
+	animation_tree.set('parameters/Walk/blend_position', prev_direction)
+	animation_tree.set('parameters/Attack/blend_position', attack_direction)
 
 func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
 	attacking = true

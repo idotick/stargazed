@@ -797,6 +797,11 @@ advance_condition = &"is_dying"
 advance_mode = 2
 advance_condition = &"is_dying"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_budjd"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"is_casting"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_jxb28"]
 states/Attack/node = SubResource("AnimationNodeBlendSpace2D_b2a7g")
 states/Attack/position = Vector2(362.4865, -70.74896)
@@ -810,24 +815,27 @@ states/Idle/node = SubResource("AnimationNodeBlendSpace2D_1g4q3")
 states/Idle/position = Vector2(362, 100)
 states/Walk/node = SubResource("AnimationNodeBlendSpace2D_ahgmm")
 states/Walk/position = Vector2(587.3333, 99.950615)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_s0fd6"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_0qvvg"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jnkla"), "Idle", "Cast", SubResource("AnimationNodeStateMachineTransition_vuvcc"), "Walk", "Cast", SubResource("AnimationNodeStateMachineTransition_l1csw"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_07ejr"), "Attack", "Walk", SubResource("AnimationNodeStateMachineTransition_he3mg"), "Cast", "Attack", SubResource("AnimationNodeStateMachineTransition_8pc20"), "Cast", "Idle", SubResource("AnimationNodeStateMachineTransition_ysoui"), "Cast", "Walk", SubResource("AnimationNodeStateMachineTransition_jriu6"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_wfdkp"), "Walk", "Attack", SubResource("AnimationNodeStateMachineTransition_dxbr5"), "Cast", "Hurt", SubResource("AnimationNodeStateMachineTransition_lb7f8"), "Walk", "Hurt", SubResource("AnimationNodeStateMachineTransition_1uyya"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_qaaio"), "Hurt", "Die", SubResource("AnimationNodeStateMachineTransition_sjyi7"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_0bayx"), "Hurt", "Walk", SubResource("AnimationNodeStateMachineTransition_ua3nb"), "Cast", "Die", SubResource("AnimationNodeStateMachineTransition_iqb12"), "Walk", "Die", SubResource("AnimationNodeStateMachineTransition_1xfx0"), "Idle", "Die", SubResource("AnimationNodeStateMachineTransition_ob5am")]
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_s0fd6"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_0qvvg"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jnkla"), "Idle", "Cast", SubResource("AnimationNodeStateMachineTransition_vuvcc"), "Walk", "Cast", SubResource("AnimationNodeStateMachineTransition_l1csw"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_07ejr"), "Attack", "Walk", SubResource("AnimationNodeStateMachineTransition_he3mg"), "Cast", "Attack", SubResource("AnimationNodeStateMachineTransition_8pc20"), "Cast", "Idle", SubResource("AnimationNodeStateMachineTransition_ysoui"), "Cast", "Walk", SubResource("AnimationNodeStateMachineTransition_jriu6"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_wfdkp"), "Walk", "Attack", SubResource("AnimationNodeStateMachineTransition_dxbr5"), "Cast", "Hurt", SubResource("AnimationNodeStateMachineTransition_lb7f8"), "Walk", "Hurt", SubResource("AnimationNodeStateMachineTransition_1uyya"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_qaaio"), "Hurt", "Die", SubResource("AnimationNodeStateMachineTransition_sjyi7"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_0bayx"), "Hurt", "Walk", SubResource("AnimationNodeStateMachineTransition_ua3nb"), "Cast", "Die", SubResource("AnimationNodeStateMachineTransition_iqb12"), "Walk", "Die", SubResource("AnimationNodeStateMachineTransition_1xfx0"), "Idle", "Die", SubResource("AnimationNodeStateMachineTransition_ob5am"), "Hurt", "Cast", SubResource("AnimationNodeStateMachineTransition_budjd")]
 graph_offset = Vector2(1, -117)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pc20"]
 size = Vector2(12, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=1816332762]
+light_mask = 2
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_8pc20")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1082175585]
+light_mask = 2
 scale = Vector2(2, 2)
 texture = ExtResource("2_8pc20")
 hframes = 8
 vframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=809529339]
+light_mask = 2
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_710pl")
 
@@ -851,6 +859,7 @@ parameters/Idle/blend_position = Vector2(-0.041666687, 0.17283952)
 parameters/Walk/blend_position = Vector2(-0.034909904, 0.6790123)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1862966400]
+light_mask = 2
 collision_layer = 0
 collision_mask = 4
 
