@@ -29,6 +29,7 @@ func _on_timer_timeout():
 	enemy.add_to_group('Enemy')
 	enemy.sleeping = false
 	enemy.freeze = false
+	enemy.z_index = 5
 	
 	var is_horizontal = bool([0, 1].pick_random())
 	var direction = Vector2([-1, 1].pick_random(), [-1, 1].pick_random())

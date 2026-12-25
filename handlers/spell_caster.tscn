@@ -17,7 +17,8 @@ point_count = 3
 size = Vector2(160, 160)
 
 [sub_resource type="Gradient" id="Gradient_ekmt5"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0.6156863)
+offsets = PackedFloat32Array(0, 0.28857142, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.87142855, 0.87142855, 0.87142855, 0.87142855, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_k2rp5"]
 gradient = SubResource("Gradient_ekmt5")
