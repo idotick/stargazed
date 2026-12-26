@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sulyvgsdj1ru"
-path="res://.godot/imported/zodiac-constellations.png-83250c4558c036c8be09dd9e6ea48fb8.ctex"
+uid="uid://ylet07swfl7a"
+path="res://.godot/imported/spacebg.png-64122943f69d3044c90f58df981c6dd6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/zodiac-constellations.png"
-dest_files=["res://.godot/imported/zodiac-constellations.png-83250c4558c036c8be09dd9e6ea48fb8.ctex"]
+source_file="res://assets/statics/spacebg.png"
+dest_files=["res://.godot/imported/spacebg.png-64122943f69d3044c90f58df981c6dd6.ctex"]
 
 [params]
 

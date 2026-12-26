@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd0sk6h0dmlq7"
-path="res://.godot/imported/starweaver-title.png-8d0326270f3f8787881e815de93089b8.ctex"
+uid="uid://5lck0ot7ni8v"
+path="res://.godot/imported/wasd-buttons.png-7fd0f238ba360b0333ea5fbcab0c134a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/starweaver-title.png"
-dest_files=["res://.godot/imported/starweaver-title.png-8d0326270f3f8787881e815de93089b8.ctex"]
+source_file="res://assets/ui/wasd-buttons.png"
+dest_files=["res://.godot/imported/wasd-buttons.png-7fd0f238ba360b0333ea5fbcab0c134a.ctex"]
 
 [params]
 

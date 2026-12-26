@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cm0u4t8ao3uuj" path="res://handlers/spell_weaver.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://c4r3pm17gjttu" path="res://handlers/star_handler.gd" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://clxnmgpqqffqv" path="res://handlers/mob_spawner.gd" id="6_272bh"]
-[ext_resource type="Texture2D" uid="uid://ylet07swfl7a" path="res://assets/spacebg.png" id="6_dg77c"]
+[ext_resource type="Texture2D" uid="uid://ylet07swfl7a" path="res://assets/statics/spacebg.png" id="6_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bqky0sxiqxa8r" path="res://gameplay/asteroid.tscn" id="6_ycdy4"]
 [ext_resource type="Script" uid="uid://kxj33u6mfex6" path="res://handlers/game_timer.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dvkob5ks0840m" path="res://gameplay/enemy.tscn" id="8_4c57u"]
