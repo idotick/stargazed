@@ -25,6 +25,7 @@ window/stretch/aspect="expand"
 Star=""
 Held_Star=""
 Enemy=""
+LightSource=""
 
 [input]
 

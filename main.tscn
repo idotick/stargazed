@@ -12,34 +12,87 @@
 [ext_resource type="Script" uid="uid://kxj33u6mfex6" path="res://handlers/game_timer.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dvkob5ks0840m" path="res://gameplay/enemy.tscn" id="8_4c57u"]
 [ext_resource type="Script" uid="uid://nmuw0m31bqfq" path="res://handlers/asteroid_spawner.gd" id="8_w48qg"]
-[ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="9_efxa6"]
 [ext_resource type="Script" uid="uid://bkiqli85l2x1v" path="res://handlers/hp_handler.gd" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://caiotkspx3200" path="res://assets/enemies/enemy1.png" id="12_vivmo"]
+[ext_resource type="Texture2D" uid="uid://buwda6pyejc2l" path="res://assets/enemies/enemy2.png" id="12_w48qg"]
+[ext_resource type="Texture2D" uid="uid://djoxgldgka7nw" path="res://assets/enemies/enemy3.png" id="14_2cqfq"]
 
-[sub_resource type="Gradient" id="Gradient_dg77c"]
-offsets = PackedFloat32Array(0, 0.2853261, 0.56971157, 0.9206731)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.3529412, 1, 1, 1, 0.043137256, 1, 1, 1, 0)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vivmo"]
+size = Vector2(32, 38)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_710pl"]
-gradient = SubResource("Gradient_dg77c")
-width = 648
-height = 648
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.7795139, 0.2690972)
+[sub_resource type="Animation" id="Animation_61aby"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Polygon2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
-size = Vector2(32, 32)
+[sub_resource type="Animation" id="Animation_vivmo"]
+resource_name = "default"
+length = 0.666683353202045
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
 
-[sub_resource type="Gradient" id="Gradient_efxa6"]
-offsets = PackedFloat32Array(0, 0.3777174, 0.6277174, 0.8288044, 1)
-colors = PackedColorArray(1, 1, 1, 0, 0.20392157, 0.20392157, 0.20392157, 0.36078432, 0.050980393, 0.050980393, 0.050980393, 1, 0.006602302, 0.006602302, 0.006602302, 1, 0, 0, 0, 1)
+[sub_resource type="Animation" id="Animation_hvlpy"]
+resource_name = "hurt"
+length = 0.33335000993460423
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Polygon2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_k2rp5"]
-gradient = SubResource("Gradient_efxa6")
-width = 1152
-height = 648
-fill = 1
-fill_from = Vector2(0.5, 0.5)
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2cqfq"]
+_data = {
+&"RESET": SubResource("Animation_61aby"),
+&"default": SubResource("Animation_vivmo"),
+&"hurt": SubResource("Animation_hvlpy")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yaehf"]
+size = Vector2(42, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_074og"]
 
 [node name="Main" type="Node2D" unique_id=1247904285]
 
@@ -62,11 +115,6 @@ texture = ExtResource("6_dg77c")
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 script = ExtResource("2_0xm2m")
-
-[node name="PointLight2D" type="PointLight2D" parent="World" unique_id=571320055]
-visibility_layer = 2
-energy = 4.0
-texture = SubResource("GradientTexture2D_710pl")
 
 [node name="SpellWeaver" parent="World" unique_id=164675128 instance=ExtResource("5_lquwl")]
 
@@ -101,9 +149,6 @@ remote_path = NodePath("../../Camera")
 [node name="RemoteTransform2D2" type="RemoteTransform2D" parent="World/Player" unique_id=747384733]
 remote_path = NodePath("../../SpellCaster")
 
-[node name="RemoteTransform2D3" type="RemoteTransform2D" parent="World/Player" unique_id=1408264078]
-remote_path = NodePath("../../PointLight2D")
-
 [node name="Handlers" type="Node2D" parent="." unique_id=531844331]
 
 [node name="StarHandler" type="Node2D" parent="Handlers" unique_id=1829525717]
@@ -129,32 +174,115 @@ autostart = true
 [node name="MobSpawner" type="Node2D" parent="Handlers" unique_id=551154189]
 script = ExtResource("6_272bh")
 
-[node name="Enemy" parent="Handlers/MobSpawner" unique_id=226877944 instance=ExtResource("8_4c57u")]
+[node name="WispSmall" parent="Handlers/MobSpawner" unique_id=226877944 instance=ExtResource("8_4c57u")]
 visible = false
 sleeping = true
 freeze = true
-sprite_texture = ExtResource("9_efxa6")
-collision_shape = SubResource("RectangleShape2D_efxa6")
-
-[node name="Enemy2" parent="Handlers/MobSpawner" unique_id=1736841263 instance=ExtResource("8_4c57u")]
-visible = false
-modulate = Color(1, 0.38431373, 1, 1)
-sleeping = true
-freeze = true
-sprite_texture = ExtResource("9_efxa6")
-collision_shape = SubResource("RectangleShape2D_efxa6")
-max_hp = 30
+collision_shape = SubResource("RectangleShape2D_vivmo")
 damage = 4
 
-[node name="Enemy3" parent="Handlers/MobSpawner" unique_id=1438752329 instance=ExtResource("8_4c57u")]
+[node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/WispSmall" unique_id=494490755]
+clip_children = 2
+light_mask = 0
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
+texture = ExtResource("12_w48qg")
+hframes = 4
+
+[node name="Polygon2D" type="Polygon2D" parent="Handlers/MobSpawner/WispSmall/Sprite2D" unique_id=130491139]
 visible = false
-modulate = Color(1, 1, 0.14509805, 1)
+polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Handlers/MobSpawner/WispSmall" unique_id=567435700]
+libraries/ = SubResource("AnimationLibrary_2cqfq")
+autoplay = &"default"
+
+[node name="ProgressBar" type="ProgressBar" parent="Handlers/MobSpawner/WispSmall" unique_id=774730182]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+show_percentage = false
+
+[node name="WispLarge" parent="Handlers/MobSpawner" unique_id=241527232 instance=ExtResource("8_4c57u")]
+visible = false
 sleeping = true
 freeze = true
-sprite_texture = ExtResource("9_efxa6")
-collision_shape = SubResource("RectangleShape2D_efxa6")
-max_hp = 15
-damage = 6
+collision_shape = SubResource("RectangleShape2D_yaehf")
+damage = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/WispLarge" unique_id=570825787]
+clip_children = 2
+light_mask = 0
+position = Vector2(0, -14)
+scale = Vector2(2, 2)
+texture = ExtResource("12_vivmo")
+hframes = 4
+
+[node name="Polygon2D" type="Polygon2D" parent="Handlers/MobSpawner/WispLarge/Sprite2D" unique_id=317900824]
+visible = false
+polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Handlers/MobSpawner/WispLarge" unique_id=293982134]
+libraries/ = SubResource("AnimationLibrary_2cqfq")
+autoplay = &"default"
+
+[node name="ProgressBar" type="ProgressBar" parent="Handlers/MobSpawner/WispLarge" unique_id=1371784707]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 32.0
+offset_right = 20.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+show_percentage = false
+
+[node name="Eyeball" parent="Handlers/MobSpawner" unique_id=1736841263 instance=ExtResource("8_4c57u")]
+visible = false
+sleeping = true
+freeze = true
+collision_shape = SubResource("RectangleShape2D_074og")
+max_hp = 5
+speed = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/Eyeball" unique_id=179691955]
+clip_children = 2
+scale = Vector2(2, 2)
+texture = ExtResource("14_2cqfq")
+hframes = 4
+
+[node name="Polygon2D" type="Polygon2D" parent="Handlers/MobSpawner/Eyeball/Sprite2D" unique_id=1266289489]
+visible = false
+polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Handlers/MobSpawner/Eyeball" unique_id=1741704213]
+libraries/ = SubResource("AnimationLibrary_2cqfq")
+autoplay = &"default"
+
+[node name="ProgressBar" type="ProgressBar" parent="Handlers/MobSpawner/Eyeball" unique_id=1642172882]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+show_percentage = false
 
 [node name="Timer" type="Timer" parent="Handlers/MobSpawner" unique_id=1297504010]
 process_callback = 0
@@ -168,14 +296,6 @@ script = ExtResource("7_272bh")
 script = ExtResource("9_kek77")
 
 [node name="ScreenFX" type="CanvasLayer" parent="." unique_id=783333300]
-
-[node name="TextureRect" type="TextureRect" parent="ScreenFX" unique_id=907937001]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_k2rp5")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
 

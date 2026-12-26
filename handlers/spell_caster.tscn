@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_nycli"]
 [ext_resource type="Script" uid="uid://d4ni1h3w4y1nt" path="res://gameplay/tracking_projectile.gd" id="2_reyng"]
 [ext_resource type="Script" uid="uid://coh7lvvcy3niv" path="res://gameplay/projectile.gd" id="3_nycli"]
-[ext_resource type="Texture2D" uid="uid://bs4itwx0a47bm" path="res://assets/symbols/libra.png" id="4_ekmt5"]
+[ext_resource type="Texture2D" uid="uid://bs4itwx0a47bm" path="res://assets/spells/libra.png" id="4_ekmt5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
 size = Vector2(32, 32)

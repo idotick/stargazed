@@ -2,7 +2,6 @@ class_name Enemy
 
 extends RigidBody2D
 
-@export var sprite_texture : Texture
 @export var collision_shape : Shape2D
 @export var max_hp : int = 8
 @export var damage : int = 2
@@ -25,14 +24,16 @@ func set_collision_state(state: bool):
 	$Hurtbox/CollisionShape2D.disabled = state
 
 func _ready() -> void:
-	$Sprite2D.texture = sprite_texture
 	$Hurtbox/CollisionShape2D.shape = collision_shape
 	$CollisionShape2D.shape = collision_shape
 	$ProgressBar.max_value = max_hp
 	$ProgressBar.value = health
+	
+	$AnimationPlayer.animation_finished.connect(_on_animation_player_animation_finished)
 
 func _physics_process(delta: float) -> void:
 	var target = global_position.direction_to(player.global_position)
+	$Sprite2D.flip_h = target.x > 0
 	linear_velocity = target * speed
 
 func reduce_hp():
@@ -53,3 +54,7 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 	
 	if health <= 0:
 		queue_free()
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == 'hurt':
+		$AnimationPlayer.play("default")
